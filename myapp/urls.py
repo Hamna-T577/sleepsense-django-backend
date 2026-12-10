@@ -63,6 +63,7 @@ path(
     views.view_sleep_records_mentor,
     name='view_sleep_records_mentor'
 ),
+path('view_reply',views.view_reply),
 
 path(
     'view_ai_fatigue_reports_mentor',
@@ -77,6 +78,7 @@ path(
 path('add_suggestion_post',views.add_suggestion_post),
 path('add_suggestion/<id>',views.add_suggestion),
 
+path('view_suggestions',views.view_suggestions),
 
 
 ]

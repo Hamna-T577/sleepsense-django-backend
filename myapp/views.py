@@ -1411,3 +1411,37 @@ def admin_ai_prediction_report(request):
         'admin/admin_ai_prediction_report.html',
         {'reports': reports}
     )
+
+
+
+def view_reply(request):
+    ar=[]
+    uid=request.POST['uid']
+    data=Complaints.objects.filter(USERS_id=uid)
+    for i in data:
+        ar.append({
+            'id':i.id,
+            'complaint':i.complaint,
+            'complaint_date':i.date,
+            'reply':i.reply,
+            'reply_date':i.reply_date,
+        })
+    return JsonResponse({"status":"ok",'message':ar})
+
+
+def view_suggestions(request):
+    uid=request.POST['uid']
+    ar=[]
+    data=Suggestions.objects.filter(USERS_id=uid)
+    for i in data:
+        ar.append({
+            'id':i.id,
+            'suggestions':i.suggestions,
+            'date':i.date,
+            'mentor_name':i.MENTORS.name,
+            'mentor_email':i.MENTORS.email,
+
+        })
+    return JsonResponse({"status":"ok",'message':ar})
+
+
