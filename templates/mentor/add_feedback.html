@@ -1,0 +1,219 @@
+{% extends 'mentor/mentor_home.html' %}
+{% load static %}
+{% block body %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+  :root {
+    --brand: #7c5cff;
+    --brand-dark: #5b3fd9;
+    --brand-light: #f1eeff;
+    --brand-2: #22d3ee;
+    --ink: #0a0f2c;
+    --muted: #6b7392;
+  }
+  body { background: #f6f7fc; }
+
+  .fb-wrap { max-width: 780px; margin: 40px auto 60px; padding: 0 16px; }
+
+  /* ── HERO ──────────────────────────────────── */
+  .fb-hero {
+    background: linear-gradient(135deg, #7c5cff 0%, #5b6bff 55%, #22d3ee 130%);
+    color: #fff;
+    border-radius: 20px 20px 0 0;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 18px 44px -24px rgba(124,92,255,.55);
+    flex-wrap: wrap;
+  }
+  .fb-hero-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    backdrop-filter: blur(4px);
+  }
+  .fb-hero h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+  .fb-hero p  { margin: 4px 0 0; font-size: 13px; opacity: 0.92; }
+
+  /* ── CARD ──────────────────────────────────── */
+  .fb-card {
+    background: #fff;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 24px 60px -28px rgba(16,23,54,.28);
+    overflow: hidden;
+    border: 1px solid #eef0f7;
+    border-top: none;
+  }
+  .fb-body { padding: 32px 36px; }
+
+  /* ── TIP BOX ───────────────────────────────── */
+  .fb-tip {
+    background: var(--brand-light);
+    border-left: 4px solid var(--brand);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 26px;
+    color: #1f2d3d;
+    font-size: 13px;
+  }
+  .fb-tip strong { color: var(--brand-dark); }
+  .fb-tip ul { margin: 8px 0 0; padding-left: 18px; }
+  .fb-tip li { margin-bottom: 4px; line-height: 1.5; }
+
+  /* ── FORM ──────────────────────────────────── */
+  .fb-label {
+    display: block;
+    font-weight: 700;
+    color: #1f2d3d;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .fb-textarea {
+    width: 100%;
+    border: 1.5px solid #e2e6f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #333;
+    min-height: 170px;
+    resize: vertical;
+    box-shadow: none;
+    transition: all 0.2s ease;
+    line-height: 1.6;
+    background: #fbfcfd;
+  }
+  .fb-textarea::placeholder { color: #9ca3af; }
+  .fb-textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(124,92,255, 0.12);
+  }
+  .fb-char-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-family: 'Roboto Mono', monospace;
+  }
+
+  /* ── BUTTONS ───────────────────────────────── */
+  .fb-btn-submit {
+    background: linear-gradient(135deg, var(--brand), #5b6bff);
+    color: #fff;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 12px 26px -12px rgba(124,92,255,.9);
+  }
+  .fb-btn-submit:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 18px 32px -14px rgba(124,92,255,1);
+  }
+  .fb-btn-cancel {
+    background: transparent;
+    border: 1.5px solid #e2e6f0;
+    color: #1f2d3d;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .fb-btn-cancel:hover {
+    background: #f4f6f9;
+    color: #1f2d3d;
+    text-decoration: none;
+  }
+
+  @media (max-width: 576px) {
+    .fb-hero { padding: 22px 20px; }
+    .fb-body { padding: 24px 20px; }
+  }
+</style>
+
+<div class="fb-wrap">
+
+  <!-- HERO -->
+  <div class="fb-hero">
+    <div class="fb-hero-avatar">
+      <i class="bi bi-chat-square-heart"></i>
+    </div>
+    <div>
+      <h2>Share Your Feedback</h2>
+      <p>Help us improve by sharing your experience</p>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="fb-card">
+    <div class="fb-body">
+
+      <div class="fb-tip">
+        <strong><i class="bi bi-lightbulb"></i> Tips for great feedback</strong>
+        <ul>
+          <li>Be clear and specific about your experience</li>
+          <li>Mention what worked well and what could improve</li>
+          <li>Keep it respectful and constructive</li>
+        </ul>
+      </div>
+
+      <form method="POST" action="/myapp/add_feedback_post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="fb-label" for="description">Your Feedback</label>
+          <textarea id="description"
+                    name="description"
+                    class="fb-textarea"
+                    placeholder="Tell us what you think about the platform, service, or experience..."
+                    maxlength="500"
+                    required
+                    oninput="updateCharCount(this)"></textarea>
+          <div class="fb-char-count">
+            <span id="charCount">0</span> / 500 characters
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mt-4">
+          <button type="submit" class="fb-btn-submit">
+            <i class="bi bi-send"></i> Submit Feedback
+          </button>
+          <a href="/myapp/mentor_home#a" class="fb-btn-cancel">
+            <i class="bi bi-x-lg"></i> Cancel
+          </a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function updateCharCount(el) {
+    document.getElementById('charCount').textContent = el.value.length;
+  }
+</script>
+
+{% endblock %}

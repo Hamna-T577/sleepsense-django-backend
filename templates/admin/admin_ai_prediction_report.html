@@ -1,0 +1,374 @@
+{% extends 'admin/admin_home.html' %}
+{% load static %}
+{% block title %}AI Prediction Report{% endblock %}
+{% block page_title %}AI Fatigue Prediction Report{% endblock %}
+{% block body %}
+
+<!-- DataTables (Bootstrap 4 — matches your base template) -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+  /* ── THEME VARIABLES (same as Users page) ────── */
+  :root {
+    --brand: #1e293b;
+    --brand-dark: #0f172a;
+    --brand-light: #e2e8f0;
+    --accent-blue: #3b82f6;
+
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --hover-bg: #f1f5f9;
+  }
+
+  [data-theme="dark"] {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --hover-bg: #334155;
+  }
+
+  .report-wrap { width: 100%; margin: 0; padding: 0; }
+
+  .report-hero {
+    background: linear-gradient(135deg, var(--brand) 0%, #334155 100%);
+    color: #fff;
+    border-radius: 16px 16px 0 0;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 24px rgba(30, 41, 59, 0.25);
+    flex-wrap: wrap;
+  }
+  .report-hero .hero-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+  .report-hero h2 { margin: 0; font-size: 22px; font-weight: 700; color: #fff; }
+  .report-hero p  { margin: 4px 0 0; font-size: 13px; opacity: 0.85; color: #fff; }
+
+  .report-card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  .table-area { padding: 20px 28px 28px; }
+
+  .custom-search-wrap { position: relative; max-width: 300px; width: 100%; }
+  .custom-search-wrap i {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-blue); font-size: 15px; pointer-events: none;
+  }
+  .custom-search-wrap input {
+    padding-left: 40px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-color) !important;
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    height: 42px; font-size: 14px; box-shadow: none;
+    transition: all 0.2s ease;
+  }
+  .custom-search-wrap input:focus {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+  .custom-search-wrap input::placeholder { color: var(--text-muted) !important; }
+
+  #reportTable {
+    width: 100% !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: transparent !important;
+  }
+  #reportTable thead th {
+    background: transparent !important;
+    color: var(--text-color) !important;
+    opacity: 0.7;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    border-top: none;
+    border-bottom: 2px solid var(--border-color) !important;
+    padding: 16px 12px;
+    white-space: nowrap;
+  }
+  #reportTable tbody td {
+    vertical-align: middle;
+    font-size: 14px;
+    color: var(--text-color) !important;
+    padding: 16px 12px;
+    border-top: 1px solid var(--border-color) !important;
+    background-color: transparent !important;
+  }
+  #reportTable tbody tr,
+  #reportTable tbody tr.odd,
+  #reportTable tbody tr.even {
+    background-color: transparent !important;
+    transition: background 0.15s ease;
+  }
+  #reportTable tbody tr:hover { background-color: var(--hover-bg) !important; }
+
+  .u-name { font-weight: 700; color: var(--text-color) !important; font-size: 14.5px; }
+  .u-meta {
+    font-size: 13px; color: var(--text-muted) !important;
+    line-height: 1.6; white-space: normal; overflow-wrap: anywhere;
+  }
+  .u-meta i { color: var(--accent-blue); font-size: 12px; margin-right: 4px; }
+
+  .sleep-value {
+    font-weight: 700; color: var(--text-color) !important;
+    font-size: 14px; white-space: nowrap;
+  }
+  .sleep-value i { color: var(--accent-blue); font-size: 13px; margin-right: 5px; }
+  .sleep-unit { font-size: 12px; color: var(--text-muted) !important; font-weight: 500; }
+
+  .prob-wrap { display: flex; align-items: center; gap: 10px; min-width: 130px; }
+  .prob-bar {
+    flex: 1; height: 6px; border-radius: 999px;
+    background: var(--border-color); overflow: hidden; min-width: 55px;
+  }
+  .prob-bar span {
+    display: block; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-blue), #8b5cf6);
+    transition: width 0.4s ease;
+  }
+  .prob-val {
+    font-weight: 700; color: var(--text-color) !important;
+    font-size: 13px; white-space: nowrap; min-width: 38px; text-align: right;
+  }
+
+  #reportTable .badge {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  #reportTable .badge.bg-warning { background-color: #fef3c7 !important; color: #92400e !important; }
+  #reportTable .badge.bg-success { background-color: #dcfce7 !important; color: #166534 !important; }
+  #reportTable .badge.bg-danger  { background-color: #fee2e2 !important; color: #991b1b !important; }
+
+  [data-theme="dark"] #reportTable .badge.bg-warning { background-color: rgba(234,179,8,.2) !important; color: #fde68a !important; }
+  [data-theme="dark"] #reportTable .badge.bg-success { background-color: rgba(34,197,94,.2) !important; color: #86efac !important; }
+  [data-theme="dark"] #reportTable .badge.bg-danger  { background-color: rgba(239,68,68,.2) !important; color: #fca5a5 !important; }
+
+  .dataTables_wrapper .dataTables_length label,
+  .dataTables_wrapper .dataTables_filter label,
+  .dataTables_wrapper .dataTables_info {
+    color: var(--text-color) !important;
+    font-size: 13px;
+  }
+  .dataTables_wrapper .dataTables_length select {
+    border: 1.5px solid var(--border-color) !important;
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    border-radius: 8px;
+    padding: 6px 30px 6px 12px;
+    outline: none;
+  }
+  .dataTables_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 8px !important;
+    color: var(--text-color) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+  }
+  .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+  .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: var(--brand) !important;
+    color: #fff !important;
+    border: 1px solid var(--brand) !important;
+  }
+  .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--hover-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+  }
+  .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+  .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+    color: var(--text-muted) !important;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 768px) {
+    .report-hero { padding: 22px 20px; }
+    .table-area { padding: 20px 16px 20px; }
+  }
+</style>
+
+<div class="col-12">
+  <div class="report-wrap">
+
+    <div class="report-hero">
+      <div class="hero-avatar">
+        <i class="bi bi-stars"></i>
+      </div>
+      <div>
+        <h2>AI Fatigue Prediction</h2>
+        <p>Live model predictions, probability scores and attention levels for every user</p>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div class="table-area">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+          <div id="lengthMenuWrapper"></div>
+          <div class="custom-search-wrap mt-3 mt-sm-0">
+            <i class="bi bi-search"></i>
+            <input type="text" id="globalSearch" class="form-control" placeholder="Search users, dates, risk levels...">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="reportTable" class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Sl. No.</th>
+                <th>User Details</th>
+                <th>Prediction Date</th>
+                <th>Average Sleep</th>
+                <th>AI Prediction</th>
+                <th>Probability</th>
+                <th>Attention Level</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for i in reports %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+
+                <td>
+                  <div class="u-name">{{ i.user_name }}</div>
+                  <div class="u-meta"><i class="bi bi-envelope"></i> {{ i.email }}</div>
+                  <div class="u-meta"><i class="bi bi-telephone"></i> {{ i.phone }}</div>
+                </td>
+
+                <td>
+                  <div class="u-meta"><i class="bi bi-calendar-event"></i> {{ i.prediction_date }}</div>
+                </td>
+
+                <td>
+                  <span class="sleep-value"><i class="bi bi-moon-stars"></i>{{ i.avg_sleep }} <span class="sleep-unit">hrs</span></span>
+                </td>
+
+                <td>
+                  {% if i.fatigue_level == 'Daytime Sleepiness' %}
+                    <span class="badge bg-warning text-dark">{{ i.fatigue_level }}</span>
+                  {% else %}
+                    <span class="badge bg-success">{{ i.fatigue_level }}</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  <div class="prob-wrap">
+                    <div class="prob-bar"><span style="width: {{ i.fatigue_score }}%;"></span></div>
+                    <div class="prob-val">{{ i.fatigue_score }}%</div>
+                  </div>
+                </td>
+
+                <td>
+                  {% if i.attention_level == 'Consult Doctor' or i.attention_level == 'Safety Warning' %}
+                    <span class="badge bg-danger">{{ i.attention_level }}</span>
+                  {% elif i.attention_level == 'Needs Attention' %}
+                    <span class="badge bg-warning text-dark">{{ i.attention_level }}</span>
+                  {% else %}
+                    <span class="badge bg-success">{{ i.attention_level }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+
+              {% empty %}
+              <tr class="django-empty-row">
+                <td colspan="7" class="text-center text-muted">
+                  No AI prediction reports available.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+<script>
+(function ($) {
+    "use strict";
+
+    $(document).ready(function () {
+
+        // If Django rendered a placeholder empty-state row, remove it
+        // so DataTables can show its own styled empty state instead.
+        var $tbody = $('#reportTable tbody');
+        if ($tbody.find('tr.django-empty-row').length) {
+            $tbody.empty();
+        }
+
+        // 1. Initialize DataTables
+        var table = $('#reportTable').DataTable({
+            pageLength: 5,
+            lengthMenu: [5, 10, 25, 50],
+            order: [],
+
+            dom: "<'row'<'col-sm-12'l>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row mt-3'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+
+            language: {
+                lengthMenu: "Show _MENU_ entries",
+                info: "Showing _START_ to _END_ of _TOTAL_ reports",
+                infoEmpty: "No reports to show",
+                zeroRecords: "No matching reports found",
+                emptyTable: "No AI prediction reports available",
+                paginate: {
+                    previous: '<i class="bi bi-chevron-left"></i>',
+                    next: '<i class="bi bi-chevron-right"></i>'
+                }
+            }
+        });
+
+        // 2. Move the length menu into the custom wrapper
+        var lengthMenu = $('.dataTables_length');
+        if (lengthMenu.length) {
+            $('#lengthMenuWrapper').append(lengthMenu);
+        }
+
+        // 3. Bind the custom search bar (event delegation for safety)
+        $(document).on('keyup input change', '#globalSearch', function () {
+            table.search(this.value).draw();
+        });
+    });
+
+})(jQuery);
+</script>
+
+{% endblock %}

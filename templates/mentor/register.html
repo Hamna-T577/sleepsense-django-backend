@@ -1,0 +1,444 @@
+{% extends 'index.html' %}
+
+{% block hero %}{% endblock %}
+
+{% block body %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+    :root {
+        --brand: #7c5cff;
+        --brand-dark: #5b3fd9;
+        --brand-light: #f1eeff;
+        --brand-2: #22d3ee;
+    }
+
+    .register-section {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f6f7fc;
+        padding: 40px 16px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 760px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 24px 60px -28px rgba(16,23,54,.35);
+        overflow: hidden;
+        border: 1px solid #eef0f7;
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, #7c5cff 0%, #5b6bff 55%, #22d3ee 130%);
+        padding: 34px 24px;
+        text-align: center;
+        color: #fff;
+        position: relative;
+    }
+
+    .register-header .hero-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        background: rgba(255, 255, 255, 0.18);
+        margin-bottom: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        font-size: 30px;
+    }
+
+    .register-header h2 {
+        font-size: 24px;
+        font-weight: 800;
+        margin: 0 0 8px 0;
+        color: #fff;
+        letter-spacing: -.4px;
+    }
+
+    .register-header p {
+        font-size: 14px;
+        margin: 0;
+        opacity: 0.92;
+    }
+
+    .register-body {
+        padding: 32px;
+    }
+
+    .register-body label {
+        color: #4b5563;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .register-body .input-group {
+        border-radius: 10px;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+
+    .register-body .form-control {
+        height: 46px;
+        border: 1.5px solid #e2e6f0;
+        border-right: none;
+        border-radius: 10px 0 0 10px;
+        font-size: 14px;
+        color: #1f2d3d;
+        background: #fbfcfd;
+    }
+
+    .register-body input[type="file"] {
+        padding-top: 10px;
+        color: #6b7280;
+    }
+
+    .register-body .form-control:focus {
+        border-color: var(--brand);
+        background: #fff;
+        box-shadow: none;
+    }
+
+    .register-body .input-group-text {
+        background: #fbfcfd;
+        border: 1.5px solid #e2e6f0;
+        border-left: none;
+        border-radius: 0 10px 10px 0;
+        color: #9ca3af;
+        padding: 0 14px;
+    }
+
+    .register-body .input-group:focus-within .form-control,
+    .register-body .input-group:focus-within .input-group-text {
+        border-color: var(--brand);
+        background: #fff;
+        color: var(--brand);
+    }
+
+    .register-body .form-control::placeholder {
+        color: #9ca3af;
+        font-weight: 400;
+    }
+
+    #gmap {
+        width: 100%;
+        height: 320px;
+        border-radius: 12px;
+        border: 1.5px solid #e2e6f0;
+        margin-top: 5px;
+    }
+
+    .btn-register {
+        background: linear-gradient(135deg, var(--brand), #5b6bff);
+        border: 1.5px solid transparent;
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 12px 24px;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        flex: 1;
+        box-shadow: 0 12px 26px -12px rgba(124,92,255,.9);
+    }
+
+    .btn-register:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 32px -14px rgba(124,92,255,1);
+        color: #fff;
+    }
+
+    .btn-cancel {
+        background: transparent;
+        border: 1.5px solid #d1d5db;
+        color: #4b5563;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 24px;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .btn-cancel:hover {
+        background: #f3f4f6;
+        color: #1f2d3d;
+    }
+
+    .password-toggle {
+        cursor: pointer;
+        border-left: 0 !important;
+    }
+    .password-toggle:hover {
+        color: var(--brand) !important;
+    }
+
+    @media (max-width: 576px) {
+        .register-body { padding: 24px 20px; }
+        .register-header { padding: 26px 20px; }
+    }
+</style>
+
+{% if messages %}
+    <div class="container" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; max-width: 600px; width: calc(100% - 40px); padding: 0;">
+        {% for i in messages %}
+            <div class="alert {% if i.tags == 'error' %}alert-danger{% elif i.tags == 'success' %}alert-success{% elif i.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %} shadow"
+                 role="alert"
+                 style="border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 18px;">
+                <span style="flex: 1;">{{ i }}</span>
+                <button type="button"
+                        onclick="var el=this.parentElement; el.style.transition='opacity 0.3s'; el.style.opacity='0'; setTimeout(function(){el.remove();}, 300);"
+                        aria-label="Close"
+                        style="background: transparent; border: none; color: inherit; font-size: 22px; font-weight: 400; line-height: 1; cursor: pointer; padding: 0 4px; opacity: 0.75; transition: opacity 0.2s, transform 0.2s;"
+                        onmouseover="this.style.opacity='1'; this.style.transform='scale(1.2)';"
+                        onmouseout="this.style.opacity='0.75'; this.style.transform='scale(1)';">
+                    &times;
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="register-section">
+    <div class="register-card">
+
+        <div class="register-header">
+            <div class="hero-icon">🌙</div>
+            <h2>Mentor Registration</h2>
+            <p>Create your account, fill in your details, and click the map to mark your location.</p>
+        </div>
+
+        <div class="register-body">
+            <form action="/myapp/mentors_register_post" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group mb-3">
+                    <label for="name">Full Name</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control"
+                               name="name" id="name"
+                               pattern="^[a-zA-Z\s]{3,50}$" required
+                               placeholder="Enter your full name"
+                               oninvalid="this.setCustomValidity('Please enter a valid name (3-50 letters only)')"
+                               oninput="this.setCustomValidity('')">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="email">Email Address</label>
+                    <div class="input-group">
+                        <input type="email" class="form-control"
+                               name="email" id="email"
+                               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required
+                               placeholder="user@example.com"
+                               oninvalid="this.setCustomValidity('Please enter a valid email (e.g., user@example.com)')"
+                               oninput="this.setCustomValidity('')">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-group">
+                        <input type="tel" class="form-control"
+                               name="phone" id="phone"
+                               pattern="[6-9][0-9]{9}" required
+                               placeholder="10-digit mobile number"
+                               oninvalid="this.setCustomValidity('Please enter a valid 10-digit Indian phone number')"
+                               oninput="this.setCustomValidity('')">
+                        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="place">Place</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control"
+                               id="place" name="place" required
+                               placeholder="Enter your place"
+                               pattern="^[a-zA-Z\s]{3,50}$"
+                               oninvalid="this.setCustomValidity('Please enter a valid name (3-50 letters only)')"
+                               oninput="this.setCustomValidity('')">
+                        <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="post">Post</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control"
+                               id="post" name="post" required
+                               placeholder="Enter your post"
+                               pattern="^[a-zA-Z\s]{3,50}$"
+                               oninvalid="this.setCustomValidity('Please enter a valid name (3-50 letters only)')"
+                               oninput="this.setCustomValidity('')">
+                        <span class="input-group-text"><i class="bi bi-mailbox"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="pin">Pincode</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control"
+                               name="pin" id="pin"
+                               pattern="^\d{6}$" required
+                               placeholder="6-digit PIN"
+                               oninvalid="this.setCustomValidity('Please enter a 6-digit PIN')"
+                               oninput="this.setCustomValidity('')">
+                        <span class="input-group-text"><i class="bi bi-pin-map"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="proof">Upload Proof</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control"
+                               id="proof" name="proof"
+                               accept=".pdf,.doc,.docx" required
+                               oninvalid="this.setCustomValidity('Please upload a document (PDF or Word)')"
+                               oninput="this.setCustomValidity('')">
+                        <span class="input-group-text"><i class="bi bi-file-earmark-arrow-up"></i></span>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control"
+                               id="password" name="password"
+                               minlength="6"
+                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                               title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+                               placeholder="Create a strong password"
+                               required
+                               oninvalid="this.setCustomValidity('Password must contain at least one number, one uppercase and lowercase letter, and be at least 8 characters long')"
+                               oninput="this.setCustomValidity('')">
+                        <button type="button"
+                                class="input-group-text password-toggle"
+                                onclick="togglePassword('password', 'eye-icon-1')"
+                                title="Show / hide password">
+                            <i class="bi bi-eye" id="eye-icon-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control"
+                               name="confirmPassword" id="confirmPassword"
+                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                               title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+                               placeholder="Re-enter your password"
+                               required
+                               oninvalid="this.setCustomValidity('Password must contain at least one number, one uppercase and lowercase letter, and be at least 8 characters long')"
+                               oninput="this.setCustomValidity('')">
+                        <button type="button"
+                                class="input-group-text password-toggle"
+                                onclick="togglePassword('confirmPassword', 'eye-icon-2')"
+                                title="Show / hide password">
+                            <i class="bi bi-eye" id="eye-icon-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label>Pick Location</label>
+                    <div id="gmap"></div>
+                    <small class="text-muted d-block mt-2" style="font-size: 12px;">
+                        Click anywhere on the map to set your latitude and longitude.
+                    </small>
+                    <input type="hidden" id="lt" name="latitude">
+                    <input type="hidden" id="lg" name="longitude">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center gap-3 mt-4">
+                    <a href="/myapp/" class="btn-cancel flex-fill">Cancel</a>
+                    <button type="submit" class="btn-register flex-fill">Register</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword(inputId, iconId) {
+        var input = document.getElementById(inputId);
+        var icon = document.getElementById(iconId);
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6v5-2uaq_wusHDktM9ILcqIrlPtnZgEk&callback=initialize" async defer></script>
+
+<script type="text/javascript">
+    var map, marker;
+
+    function initialize() {
+        var myLatlng = new google.maps.LatLng(11.868536, 75.363197);
+        var myOptions = {
+            zoom: 7,
+            center: myLatlng,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        };
+        map = new google.maps.Map(document.getElementById("gmap"), myOptions);
+        marker = new google.maps.Marker({
+            position: myLatlng,
+            map: map
+        });
+
+        google.maps.event.addListener(map, "click", function (event) {
+            var clickLat = event.latLng.lat();
+            var clickLon = event.latLng.lng();
+            document.getElementById("lt").value = clickLat.toFixed(5);
+            document.getElementById("lg").value = clickLon.toFixed(5);
+            marker.setPosition(new google.maps.LatLng(clickLat, clickLon));
+        });
+
+        GetMylocation();
+    }
+
+    function GetMylocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition, function () {
+                // User denied — silent fallback
+            });
+        }
+    }
+
+    function showPosition(position) {
+        var lat = position.coords.latitude;
+        var lon = position.coords.longitude;
+        document.getElementById("lt").value = lat.toFixed(5);
+        document.getElementById("lg").value = lon.toFixed(5);
+
+        var myLatlng = new google.maps.LatLng(lat, lon);
+        map.setCenter(myLatlng);
+        map.setZoom(14);
+        marker.setPosition(myLatlng);
+    }
+</script>
+
+{% endblock %}

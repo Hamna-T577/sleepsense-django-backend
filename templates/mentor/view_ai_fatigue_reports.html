@@ -1,0 +1,94 @@
+{% extends 'mentor/mentor_home.html' %}
+
+{% block body %}
+
+<div class="container-fluid py-4">
+
+    <h3 class="mb-4">AI Fatigue Prediction Reports</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped table-hover table-sm">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Sl.No</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Prediction Date</th>
+                            <th>Average Sleep</th>
+                            <th>AI Prediction</th>
+                            <th>Probability</th>
+                            <th>Attention Level</th>
+                            <th>Suggestions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for report in reports %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ report.prediction.USERS.name }}</td>
+                            <td>{{ report.prediction.USERS.email }}</td>
+                            <td>{{ report.prediction.USERS.phone }}</td>
+                            <td>{{ report.prediction.prediction_date }}</td>
+                            <td>{{ report.prediction.SLEEP_ANALYSIS.avg_sleep }} hours</td>
+                            <td>{{ report.prediction.fatigue_level }}</td>
+                            <td>{{ report.prediction.fatigue_score }}%</td>
+
+                            <td>
+                                {% if report.attention_level == "Normal" %}
+                                    <span class="badge bg-success">
+                                        {{ report.attention_level }}
+                                    </span>
+                                {% elif report.attention_level == "Needs Attention" %}
+                                    <span class="badge bg-warning text-dark">
+                                        {{ report.attention_level }}
+                                    </span>
+                                {% elif report.attention_level == "Safety Warning" %}
+                                    <span class="badge bg-danger">
+                                        {{ report.attention_level }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ report.attention_level }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="/myapp/add_suggestion/{{ report.prediction.USERS.id }}#a"
+                                   class="btn btn-sm btn-primary">
+                                    Add Suggestion
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="10" class="text-center">
+                                No AI prediction reports available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

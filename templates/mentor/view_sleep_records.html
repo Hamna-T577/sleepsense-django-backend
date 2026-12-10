@@ -1,0 +1,105 @@
+{% extends 'mentor/mentor_home.html' %}
+
+{% block body %}
+
+<div class="container-fluid py-3">
+
+    <h3 class="text-center mb-4">Users Sleep & Activity Records</h3>
+
+    <!-- Sleep Records -->
+
+    <h5 class="mb-3">Sleep Records</h5>
+
+    <div class="table-responsive mb-4">
+
+        <table class="table table-bordered table-striped table-hover table-sm">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Sl.No</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th>Bedtime</th>
+                    <th>Wake-up Time</th>
+                    <th>Sleep Duration</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for s in sleep_records %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ s.USERS.name }}</td>
+                    <td>{{ s.USERS.email }}</td>
+                    <td>{{ s.sleep_date }}</td>
+                    <td>{{ s.bedtime }}</td>
+                    <td>{{ s.wakeup_time }}</td>
+                    <td>{{ s.sleep_duration }} hours</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No sleep records available.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <hr>
+
+    <!-- Activity Records -->
+
+    <h5 class="mb-3">Activity Records</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped table-hover table-sm">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Sl.No</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th>Physical Activity</th>
+                    <th>Screen Time</th>
+                    <th>Daily Routine</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for a in activity_records %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ a.USERS.name }}</td>
+                    <td>{{ a.USERS.email }}</td>
+                    <td>{{ a.activity_date }}</td>
+                    <td>{{ a.physical_activity }} hours</td>
+                    <td>{{ a.screen_time }} hours</td>
+                    <td>{{ a.daily_routine }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No activity records available.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

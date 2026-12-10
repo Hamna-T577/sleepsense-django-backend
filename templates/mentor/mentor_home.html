@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SleepSense — Mentor Portal</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito+Sans:200,300,400,700,900|Roboto+Mono:300,400,500">
+    <link rel="stylesheet" href="/static/fonts/icomoon/style.css">
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+    <link rel="stylesheet" href="/static/css/jquery-ui.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="/static/css/mediaelementplayer.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/fonts/flaticon/font/flaticon.css">
+    <link rel="stylesheet" href="/static/css/fl-bigmug-line.css">
+    <link rel="stylesheet" href="/static/css/aos.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <style>
+      :root{
+        --ink:#0a0f2c;
+        --violet:#7c5cff;
+        --cyan:#22d3ee;
+        --mint:#34d399;
+        --amber:#ffb020;
+        --rose:#ff5c7a;
+        --text:#151a33;
+        --muted:#6b7392;
+        --line:rgba(15,23,42,.08);
+        --shadow-sm:0 4px 14px rgba(16,23,54,.06);
+        --shadow-md:0 18px 40px -18px rgba(16,23,54,.28);
+        --shadow-lg:0 40px 80px -40px rgba(10,15,44,.55);
+        --radius:18px;
+      }
+      html{scroll-behavior:smooth; scroll-padding-top:96px;}
+      body{
+        font-family:'Plus Jakarta Sans','Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+        background:#f6f7fc !important;
+        color:var(--text);
+        padding-top:72px;
+        -webkit-font-smoothing:antialiased;
+      }
+      .ss-container{width:100%;max-width:1180px;margin:0 auto;padding:0 22px;}
+
+      /* Buttons */
+      .ss-btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;
+        border:1px solid transparent;text-decoration:none !important;cursor:pointer;
+        transition:transform .22s,box-shadow .22s,background .22s,color .22s,border-color .22s;
+        white-space:nowrap;
+      }
+      .ss-btn-primary{background:linear-gradient(135deg,var(--violet),#5b6bff 55%,var(--cyan) 130%);color:#fff !important;box-shadow:0 14px 30px -12px rgba(124,92,255,.85);}
+      .ss-btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 38px -14px rgba(124,92,255,.95);}
+      .ss-btn-ghost{background:rgba(255,255,255,.08);color:#fff !important;border-color:rgba(255,255,255,.28);backdrop-filter:blur(8px);}
+      .ss-btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-2px);}
+
+      /* Navbar */
+      .ss-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 0;background:rgba(10,15,44,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .3s;}
+      .ss-nav.is-stuck{box-shadow:0 10px 30px -18px rgba(0,0,0,.9);}
+      .ss-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;}
+      .ss-logo{display:flex;align-items:center;gap:11px;text-decoration:none !important;color:#fff;font-weight:800;font-size:21px;letter-spacing:-.3px;}
+      .ss-logo-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--violet),var(--cyan));box-shadow:0 10px 22px -10px rgba(124,92,255,.95);font-size:18px;}
+      .ss-logo .dot{color:var(--cyan);}
+      .ss-logo small{display:block;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:1px;}
+      .ss-menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;}
+      .ss-nav-item{position:relative;}
+      .ss-nav-item>a{display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;color:rgba(255,255,255,.82) !important;font-weight:600;font-size:14.5px;text-decoration:none !important;transition:.2s;}
+      .ss-nav-item>a:hover{color:#fff !important;background:rgba(255,255,255,.1);}
+      .ss-nav-item .caret{font-size:10px;opacity:.65;}
+      .ss-dd{position:absolute;top:calc(100% + 8px);left:0;min-width:250px;list-style:none;margin:0;padding:8px;background:#121838;border-radius:14px;border:1px solid rgba(255,255,255,.1);box-shadow:0 26px 60px -24px rgba(0,0,0,.9);opacity:0;visibility:hidden;transform:translateY(8px);transition:.22s;}
+      .ss-nav-item:hover .ss-dd{opacity:1;visibility:visible;transform:none;}
+      .ss-dd a{display:block;padding:10px 14px;border-radius:9px;color:rgba(255,255,255,.78) !important;font-size:14px;font-weight:500;text-decoration:none !important;transition:.18s;}
+      .ss-dd a:hover{background:rgba(124,92,255,.22);color:#fff !important;}
+
+      .ss-burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;}
+
+      /* Hero */
+      .ss-hero{position:relative;overflow:hidden;padding:92px 0 84px;color:#fff;
+        background:
+          radial-gradient(1100px 560px at 82% -12%, rgba(124,92,255,.55), transparent 62%),
+          radial-gradient(880px 520px at -6% 24%, rgba(34,211,238,.26), transparent 62%),
+          radial-gradient(700px 460px at 50% 118%, rgba(255,92,122,.18), transparent 60%),
+          linear-gradient(160deg,#080d24 0%, #121838 48%, #1a1540 100%);
+      }
+      .ss-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;position:relative;z-index:2;}
+      .ss-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#e8e9ff;margin-bottom:20px;backdrop-filter:blur(8px);}
+      .ss-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(52,211,153,.8);animation:ssPulse 2s infinite;}
+      @keyframes ssPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+      .ss-hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-1.4px;margin:0 0 18px;}
+      .ss-grad{background:linear-gradient(100deg,var(--cyan),#a78bfa 55%,#ffa8c0);-webkit-background-clip:text;background-clip:text;color:transparent;}
+      .ss-lead{font-size:16.5px;line-height:1.75;color:rgba(232,233,255,.78);max-width:540px;margin:0 0 28px;}
+      .ss-hero-actions{display:flex;flex-wrap:wrap;gap:14px;}
+
+      .ss-hero-card{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow-lg);}
+      .ss-hero-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.55);}
+      .ss-chip{font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;letter-spacing:.3px;text-transform:none;}
+      .ss-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+      .ss-chip-high{background:rgba(255,92,122,.16);color:#ff90a5;border:1px solid rgba(255,92,122,.35);}
+      .ss-stat-row{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);margin-bottom:8px;font-size:13.5px;}
+      .ss-stat-row span{color:rgba(255,255,255,.62);font-weight:500;}
+      .ss-stat-row strong{color:#fff;font-weight:700;font-size:15px;}
+      .ss-stat-row strong.high{color:#ff90a5;}
+
+      /* Body / default dashboard */
+      .ss-body-section{padding:64px 0;}
+      .ss-quick-head{text-align:center;margin-bottom:34px;}
+      .ss-quick-head h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.8px;margin:0 0 8px;color:var(--ink);}
+      .ss-quick-head p{margin:0;color:var(--muted);font-size:15px;}
+      .ss-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+      .ss-quick-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-sm);text-decoration:none !important;color:var(--text);transition:transform .25s,box-shadow .25s,border-color .25s;}
+      .ss-quick-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:rgba(124,92,255,.28);}
+      .ss-quick-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:linear-gradient(140deg,rgba(124,92,255,.14),rgba(34,211,238,.16));border:1px solid rgba(124,92,255,.15);margin-bottom:8px;}
+      .ss-quick-card b{font-size:15.5px;color:var(--ink);}
+      .ss-quick-card small{font-size:13px;color:var(--muted);line-height:1.55;}
+
+      /* Sections */
+      .ss-section{padding:86px 0;}
+      .ss-section.alt{background:#fff;}
+      .ss-head{max-width:660px;margin:0 auto 46px;text-align:center;}
+      .ss-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--violet);background:rgba(124,92,255,.1);padding:7px 15px;border-radius:999px;margin-bottom:14px;}
+      .ss-head h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-1.1px;margin:0 0 12px;color:var(--ink);line-height:1.15;}
+      .ss-head p{font-size:15.5px;line-height:1.72;color:var(--muted);margin:0;}
+
+      .ss-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+      .ss-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .28s,box-shadow .28s;}
+      .ss-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+      .ss-card-media{height:120px;display:grid;place-items:center;font-size:38px;color:#fff;}
+      .ss-card-body{padding:22px;}
+      .ss-tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--violet);background:rgba(124,92,255,.1);padding:5px 11px;border-radius:999px;display:inline-block;margin-bottom:10px;}
+      .ss-card-body h3{font-size:16.5px;font-weight:700;margin:0 0 8px;color:var(--ink);letter-spacing:-.3px;}
+      .ss-card-body p{font-size:14px;line-height:1.68;color:var(--muted);margin:0;}
+
+      /* Mentor voices */
+      .ss-voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+      .ss-voice{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow-sm);transition:.28s;}
+      .ss-voice:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+      .ss-quote{position:absolute;top:14px;right:20px;font-size:46px;line-height:1;color:rgba(124,92,255,.14);font-family:Georgia,serif;}
+      .ss-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(140deg,var(--violet),var(--cyan));box-shadow:0 12px 24px -12px rgba(124,92,255,.85);margin-bottom:14px;}
+      .ss-voice h3{font-size:16px;font-weight:700;margin:0 0 3px;color:var(--ink);}
+      .ss-voice .role{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--violet);}
+      .ss-voice p{font-size:14px;line-height:1.72;color:var(--muted);margin:12px 0 0;}
+
+      /* Footer */
+      .ss-footer{background:#080d24;color:rgba(255,255,255,.62);padding:66px 0 0;}
+      .ss-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:38px;padding-bottom:46px;}
+      .ss-footer h4{color:#fff;font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 18px;}
+      .ss-footer p{font-size:14px;line-height:1.8;margin:0;}
+      .ss-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+      .ss-footer ul a{color:rgba(255,255,255,.62) !important;text-decoration:none !important;font-size:14px;transition:.2s;}
+      .ss-footer ul a:hover{color:#fff !important;transform:translateX(3px);}
+      .ss-social{display:flex;gap:10px;margin-top:18px;}
+      .ss-social a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff !important;text-decoration:none !important;font-size:14px;transition:.25s;}
+      .ss-social a:hover{background:linear-gradient(140deg,var(--violet),var(--cyan));transform:translateY(-3px);border-color:transparent;}
+      .ss-footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13.5px;}
+      .ss-footer-bottom a{color:var(--cyan) !important;text-decoration:none !important;}
+
+      #a{scroll-margin-top:96px;}
+
+      /* Messages */
+      .ss-alerts{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:9999;width:calc(100% - 40px);max-width:620px;}
+      .ss-alert{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-radius:14px;margin-bottom:10px;font-size:14.5px;font-weight:600;box-shadow:0 18px 40px -18px rgba(16,23,54,.5);animation:ssDrop .35s ease;}
+      @keyframes ssDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+      .ss-alert.success{background:#e9fbf3;color:#0b6b4a;border:1px solid #b7edd6;}
+      .ss-alert.error{background:#fdecef;color:#a11a36;border:1px solid #f8c6d0;}
+      .ss-alert.warning{background:#fff6e5;color:#8a5b00;border:1px solid #ffe0a8;}
+      .ss-alert.info{background:#eef1ff;color:#2b3a8f;border:1px solid #cfd6ff;}
+      .ss-alert button{background:transparent;border:none;font-size:20px;line-height:1;cursor:pointer;color:inherit;opacity:.6;padding:0 4px;transition:.2s;}
+      .ss-alert button:hover{opacity:1;transform:scale(1.15);}
+
+      /* Responsive */
+      @media (max-width:1024px){
+        .ss-hero-grid{grid-template-columns:1fr;gap:40px;}
+        .ss-quick-grid{grid-template-columns:repeat(2,1fr);}
+        .ss-grid-3,.ss-voices{grid-template-columns:repeat(2,1fr);}
+        .ss-footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+      }
+      @media (max-width:820px){
+        .ss-menu{position:fixed;top:0;right:0;height:100vh;width:min(300px,84vw);flex-direction:column;align-items:stretch;gap:6px;padding:88px 20px 30px;background:rgba(8,13,36,.98);backdrop-filter:blur(16px);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:-30px 0 60px -30px rgba(0,0,0,.9);z-index:1001;overflow-y:auto;}
+        .ss-menu.is-open{transform:none;}
+        .ss-nav-item>a{padding:14px 16px;font-size:15.5px;border-radius:12px;}
+        .ss-dd{position:static;opacity:1;visibility:visible;transform:none;display:none;box-shadow:none;border:none;background:transparent;padding:4px 0 8px 14px;min-width:0;}
+        .ss-nav-item.open .ss-dd{display:block;}
+        .ss-nav-item:hover .ss-dd{opacity:1;visibility:visible;}
+        .ss-burger{display:grid;place-items:center;z-index:1002;}
+      }
+      @media (max-width:640px){
+        .ss-hero{padding:70px 0 64px;}
+        .ss-section{padding:64px 0;}
+        .ss-quick-grid,.ss-grid-3,.ss-voices{grid-template-columns:1fr;}
+        .ss-footer-grid{grid-template-columns:1fr;}
+        .ss-footer-bottom{justify-content:center;text-align:center;}
+        .ss-hero-actions .ss-btn{flex:1 1 100%;}
+      }
+    </style>
+  </head>
+
+  <body>
+
+    {% if messages %}
+      <div class="ss-alerts">
+        {% for i in messages %}
+          <div class="ss-alert {% if i.tags == 'error' %}error{% elif i.tags == 'success' %}success{% elif i.tags == 'warning' %}warning{% else %}info{% endif %}">
+            <span style="flex:1;">{{ i }}</span>
+            <button type="button"
+                    onclick="var el=this.parentElement; el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(function(){el.remove();}, 300);"
+                    aria-label="Close">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="site-loader"></div>
+
+    <div class="site-wrap">
+
+      <!-- ============ NAVBAR ============ -->
+      <header class="ss-nav" id="ssNav">
+        <div class="ss-container ss-nav-inner">
+          <a href="/myapp/" class="ss-logo">
+            <span class="ss-logo-mark">🌙</span>
+            <span>SleepSense<span class="dot">.</span><small>Mentor Portal</small></span>
+          </a>
+
+          <nav>
+            <ul class="ss-menu" id="ssMenu">
+              <li class="ss-nav-item"><a href="/myapp/mentor_home#a">Home</a></li>
+
+              <li class="ss-nav-item">
+                <a href="#" class="ss-dd-toggle">AI Reports <span class="caret">▾</span></a>
+                <ul class="ss-dd">
+                  <li><a href="/myapp/view_sleep_records_mentor#a">View Sleep &amp; Activity Records</a></li>
+                  <li><a href="/myapp/view_ai_fatigue_reports_mentor#a">View AI Fatigue Reports</a></li>
+                </ul>
+              </li>
+
+              <li class="ss-nav-item">
+                <a href="#" class="ss-dd-toggle">Users <span class="caret">▾</span></a>
+                <ul class="ss-dd">
+                  <li><a href="/myapp/view_users#a">View Users</a></li>
+                </ul>
+              </li>
+
+              <li class="ss-nav-item">
+                <a href="#" class="ss-dd-toggle">Account <span class="caret">▾</span></a>
+                <ul class="ss-dd">
+                  <li><a href="/myapp/mentor_profile#a">Manage Profile</a></li>
+                  <li><a href="/myapp/change_password#a">Change Password</a></li>
+                  <li><a href="/myapp/add_feedback#a">Add Feedback</a></li>
+                  <li><a href="/myapp/logout1">Logout</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+
+          <button class="ss-burger" id="ssBurger" aria-label="Menu">☰</button>
+        </div>
+      </header>
+
+      <!-- ============ HERO (overridable) ============ -->
+      {% block hero %}
+      <section class="ss-hero">
+        <div class="ss-container">
+          <div class="ss-hero-grid">
+            <div class="ss-hero-copy">
+              <span class="ss-pill"><span class="ss-dot"></span> Verified mentor console</span>
+              <h1>Welcome back, <span class="ss-grad">Mentor</span></h1>
+              <p class="ss-lead">
+                Monitor your users' sleep records, review AI-predicted fatigue reports,
+                and send suggestions that genuinely improve their rest.
+              </p>
+              <div class="ss-hero-actions">
+                <a href="/myapp/view_users#a" class="ss-btn ss-btn-primary">View Users →</a>
+                <a href="/myapp/view_ai_fatigue_reports_mentor#a" class="ss-btn ss-btn-ghost">Fatigue Reports</a>
+              </div>
+            </div>
+
+            <div class="ss-hero-card">
+              <div class="ss-hero-card-head">
+                <span>This week at a glance</span>
+                <span class="ss-chip ss-chip-high">Action needed</span>
+              </div>
+              <div class="ss-stat-row"><span>Users monitored</span><strong>128</strong></div>
+              <div class="ss-stat-row"><span>High fatigue risk</span><strong class="high">9</strong></div>
+              <div class="ss-stat-row"><span>Suggestions sent</span><strong>42</strong></div>
+              <div class="ss-stat-row"><span>Sleep reports</span><strong>86</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {% endblock %}
+
+      <!-- ============ BODY (child pages override) ============ -->
+      <div class="site-section ss-body-section">
+        <div class="container" id="a">
+          {% block body %}
+          <div class="ss-quick-head">
+            <h2>Quick actions</h2>
+            <p>Jump straight to what matters.</p>
+          </div>
+          <div class="ss-quick-grid">
+            <a class="ss-quick-card" href="/myapp/view_users#a">
+              <span class="ss-quick-ic">👥</span>
+              <b>View Users</b>
+              <small>Browse registered users and their profiles</small>
+            </a>
+            <a class="ss-quick-card" href="/myapp/view_sleep_records_mentor#a">
+              <span class="ss-quick-ic">🛏️</span>
+              <b>Sleep &amp; Activity Records</b>
+              <small>Review bedtime, wake-up and activity logs</small>
+            </a>
+            <a class="ss-quick-card" href="/myapp/view_ai_fatigue_reports_mentor#a">
+              <span class="ss-quick-ic">📊</span>
+              <b>AI Fatigue Reports</b>
+              <small>Spot low, medium and high-risk users</small>
+            </a>
+            <a class="ss-quick-card" href="/myapp/add_feedback#a">
+              <span class="ss-quick-ic">💬</span>
+              <b>Add Feedback</b>
+              <small>Share your feedback with the team</small>
+            </a>
+          </div>
+          {% endblock %}
+        </div>
+      </div>
+
+      <!-- ============ INSIGHTS ============ -->
+      <section class="ss-section alt">
+        <div class="ss-container">
+          <div class="ss-head">
+            <span class="ss-eyebrow">Mentor resources</span>
+            <h2>Sleep insights &amp; mentoring tips</h2>
+            <p>Quick reads to help you interpret sleep records and give sharper, more effective suggestions.</p>
+          </div>
+          <div class="ss-grid-3">
+            <article class="ss-card">
+              <div class="ss-card-media" style="background:linear-gradient(135deg,#7c5cff,#4f7dff)">🌙</div>
+              <div class="ss-card-body">
+                <span class="ss-tag">Sleep science</span>
+                <h3>Reading sleep debt at a glance</h3>
+                <p>How to spot cumulative sleep loss across a week and decide when a recovery plan is genuinely needed.</p>
+              </div>
+            </article>
+            <article class="ss-card">
+              <div class="ss-card-media" style="background:linear-gradient(135deg,#22d3ee,#0ea5e9)">📊</div>
+              <div class="ss-card-body">
+                <span class="ss-tag">Fatigue reports</span>
+                <h3>From risk level to real action</h3>
+                <p>Turn a high-risk flag into a clear, friendly suggestion a user can actually act on tonight.</p>
+              </div>
+            </article>
+            <article class="ss-card">
+              <div class="ss-card-media" style="background:linear-gradient(135deg,#34d399,#10b981)">💬</div>
+              <div class="ss-card-body">
+                <span class="ss-tag">Mentoring</span>
+                <h3>Writing suggestions people follow</h3>
+                <p>Short, specific and encouraging beats long lectures — a simple formula for mentor messages.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MENTOR VOICES ============ -->
+      <section class="ss-section">
+        <div class="ss-container">
+          <div class="ss-head">
+            <span class="ss-eyebrow">Why mentors trust SleepSense</span>
+            <h2>Built around real mentor workflows</h2>
+            <p>Verified mentors use SleepSense every week to guide users towards healthier, more consistent sleep.</p>
+          </div>
+          <div class="ss-voices">
+            <div class="ss-voice">
+              <span class="ss-quote">&rdquo;</span>
+              <div class="ss-avatar">KR</div>
+              <h3>Dr. Kavita Rao</h3>
+              <span class="role">Sleep Wellness Mentor</span>
+              <p>"The console shows a user's sleep history and fatigue trend side by side. I spot a bad week in seconds and act before it becomes a real problem."</p>
+            </div>
+            <div class="ss-voice">
+              <span class="ss-quote">&rdquo;</span>
+              <div class="ss-avatar">AV</div>
+              <h3>Arjun Verma</h3>
+              <span class="role">Lifestyle &amp; Recovery Mentor</span>
+              <p>"Every user, every sleep record and every suggestion I've sent lives in one clean dashboard. No more spreadsheets and screenshots."</p>
+            </div>
+            <div class="ss-voice">
+              <span class="ss-quote">&rdquo;</span>
+              <div class="ss-avatar">PM</div>
+              <h3>Priya Menon</h3>
+              <span class="role">Fatigue Risk Specialist</span>
+              <p>"The ML risk levels do the triage for me. I focus on the high-risk users who genuinely need guidance instead of guessing who is struggling."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <footer class="ss-footer">
+        <div class="ss-container">
+          <div class="ss-footer-grid">
+            <div>
+              <a href="/myapp/" class="ss-logo" style="margin-bottom:16px;">
+                <span class="ss-logo-mark">🌙</span>
+                <span>SleepSense<span class="dot">.</span><small>Mentor Portal</small></span>
+              </a>
+              <p>The SleepSense mentor portal gives verified mentors a single place to view users, monitor sleep records, review AI-predicted fatigue reports and send personalised suggestions — securely and consistently.</p>
+              <div class="ss-social">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">t</a>
+                <a href="#" aria-label="Instagram">i</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+              </div>
+            </div>
+
+            <div>
+              <h4>Portal</h4>
+              <ul>
+                <li><a href="/myapp/">Home</a></li>
+                <li><a href="/myapp/view_users#a">View Users</a></li>
+                <li><a href="/myapp/view_sleep_records_mentor#a">Sleep Records</a></li>
+                <li><a href="/myapp/view_ai_fatigue_reports_mentor#a">Fatigue Reports</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Account</h4>
+              <ul>
+                <li><a href="/myapp/mentor_profile#a">Manage Profile</a></li>
+                <li><a href="/myapp/change_password#a">Change Password</a></li>
+                <li><a href="/myapp/add_feedback#a">Add Feedback</a></li>
+                <li><a href="/myapp/logout1">Logout</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>Contact</h4>
+              <ul>
+                <li><a href="#">mentors@sleepsense.app</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms &amp; Conditions</a></li>
+                <li><a href="#">Help Centre</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ss-footer-bottom">
+            <span>© <script>document.write(new Date().getFullYear());</script> SleepSense. All rights reserved.</span>
+            <span>Verified mentor network · Powered by <a href="#">Machine Learning</a></span>
+          </div>
+        </div>
+      </footer>
+
+    </div><!-- .site-wrap -->
+
+    <script src="/static/js/jquery-3.3.1.min.js"></script>
+    <script src="/static/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="/static/js/jquery-ui.js"></script>
+    <script src="/static/js/popper.min.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/owl.carousel.min.js"></script>
+    <script src="/static/js/mediaelement-and-player.min.js"></script>
+    <script src="/static/js/jquery.stellar.min.js"></script>
+    <script src="/static/js/jquery.countdown.min.js"></script>
+    <script src="/static/js/jquery.magnific-popup.min.js"></script>
+    <script src="/static/js/bootstrap-datepicker.min.js"></script>
+    <script src="/static/js/aos.js"></script>
+    <script src="/static/js/main.js"></script>
+
+    <script>
+      /* Sticky shadow */
+      (function () {
+        var nav = document.getElementById('ssNav');
+        function onScroll(){ nav.classList.toggle('is-stuck', window.scrollY > 20); }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+
+      /* Mobile menu + mobile dropdowns */
+      (function () {
+        var burger = document.getElementById('ssBurger');
+        var menu = document.getElementById('ssMenu');
+        if (!burger || !menu) return;
+
+        burger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          menu.classList.toggle('is-open');
+          burger.innerHTML = menu.classList.contains('is-open') ? '✕' : '☰';
+        });
+
+        menu.querySelectorAll('.ss-dd-toggle').forEach(function (t) {
+          t.addEventListener('click', function (e) {
+            if (window.innerWidth < 821) {
+              e.preventDefault();
+              t.parentElement.classList.toggle('open');
+            }
+          });
+        });
+
+        menu.querySelectorAll('a:not(.ss-dd-toggle)').forEach(function (a) {
+          a.addEventListener('click', function () {
+            menu.classList.remove('is-open');
+            burger.innerHTML = '☰';
+          });
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!menu.contains(e.target) && !burger.contains(e.target)) {
+            menu.classList.remove('is-open');
+            burger.innerHTML = '☰';
+          }
+        });
+      })();
+
+      /* Smooth-scroll to #a if arriving with a hash (kept from original) */
+      (function () {
+        function scrollToHash() {
+          if (!window.location.hash) return;
+          var el = document.getElementById(window.location.hash.substring(1));
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        window.addEventListener('load', function () { setTimeout(scrollToHash, 250); });
+      })();
+
+      /* Auto-hide messages */
+      (function () {
+        document.querySelectorAll('.ss-alert').forEach(function (el) {
+          setTimeout(function () {
+            el.style.transition = 'opacity .4s, transform .4s';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(-10px)';
+            setTimeout(function () { el.remove(); }, 420);
+          }, 6000);
+        });
+      })();
+    </script>
+
+  </body>
+</html>
