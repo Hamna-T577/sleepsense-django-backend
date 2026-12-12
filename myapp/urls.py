@@ -27,7 +27,7 @@ urlpatterns=[
     path('forgotpswdpswedbuttonclick',views.forgotpswdpswedbuttonclick),
     path('forgotemail', views.forgotemail),
     path('forgotpass', views.forgotpass),
-    path('view_mentors',views.view_mentors),
+    path('users_view_mentors',views.users_view_mentors),
     path('accept_mentors/<id>',views.accept_mentors),
     path('reject_mentors/<id>',views.reject_mentors),
     path('verified_mentors',views.verified_mentors),

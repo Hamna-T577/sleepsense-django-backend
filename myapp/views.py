@@ -495,6 +495,9 @@ def mentors_register_post(request):
     pin=request.POST['pin']
     lat=request.POST['latitude']
     long=request.POST['longitude']
+    photo=request.FILES['proof']
+    fs=FileSystemStorage()
+    photo_path=fs.url(fs.save(photo.name,photo))
     if User.objects.filter(username=email).exists():
         messages.warning(request,'Email Already Exists')
         return redirect('/myapp/mentors_register#a')
@@ -522,6 +525,7 @@ def mentors_register_post(request):
         obj.pin=pin
         obj.latitude=lat
         obj.longitude=long
+        obj.photo=photo_path
         obj.status="Pending"
         obj.LOGIN_id=o.id
         obj.save()
@@ -1468,7 +1472,7 @@ def view_suggestions(request):
     return JsonResponse({"status":"ok",'message':ar})
 
 
-def view_mentors(request):
+def users_view_mentors(request):
     data=Mentors.objects.filter(status='Approved')
     ar=[]
     for i in data:
