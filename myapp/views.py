@@ -55,7 +55,30 @@ def mentor_home(request):
 @login_required(login_url=("/myapp/login1"))
 @never_cache
 def admin_home(request):
-    return render(request,'admin/admin_home.html')
+
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("Admin access required")
+
+    total_users = Users.objects.count()
+
+    total_mentors = Mentors.objects.count()
+
+    total_complaints = Complaints.objects.count()
+
+    total_feedback = Feedback.objects.count()
+
+    total_suggestions = Suggestions.objects.count()
+
+    context = {
+        'total_users': total_users,
+        'total_mentors': total_mentors,
+        'total_complaints': total_complaints,
+        'total_feedback': total_feedback,
+        'total_suggestions': total_suggestions,
+    }
+
+    return render(request, 'admin/admin_home.html', context)
+
 
 
 
@@ -70,7 +93,7 @@ def logout1(request):
 
 @login_required(login_url=("/myapp/login1"))
 @never_cache
-def view_mentors(request):
+def view_mentors_admin(request):
     data=Mentors.objects.exclude(status='Approved')
     return render(request,'admin/view_mentor_verify.html',{'data':data})
 
@@ -81,7 +104,7 @@ def view_mentors(request):
 @never_cache
 def verified_mentors(request):
     data=Mentors.objects.filter(status='Approved')
-    return render(request,'admin/view_mentor_verify.html',{'data':data})
+    return render(request,'admin/verified_mentor.html',{'data':data})
 
 
 
@@ -655,7 +678,7 @@ def add_suggestion_post(request):
     obj.suggestions=feedback
     obj.date=date.today()
     obj.save()
-    messages.success(request,'Feedback added successfully')
+    messages.success(request,'Suggestion added successfully')
     return render(request,'mentor/add_feedback.html')
 
 
@@ -1443,5 +1466,63 @@ def view_suggestions(request):
 
         })
     return JsonResponse({"status":"ok",'message':ar})
+
+
+def view_mentors(request):
+    data=Mentors.objects.filter(status='Approved')
+    ar=[]
+    for i in data:
+        ar.append({
+            'id': i.id,
+            'name': i.name,
+            'email': i.email,
+            'phone': i.phone,
+            'place': i.place,
+            'post': i.post,
+            'pin': i.pin,
+            'lat': i.latitude,
+            'long': i.longitude,
+            'photo': i.photo,
+
+        })
+    return JsonResponse({"status":'ok','message':ar})
+
+
+def user_edit_profile_post(request):
+    name = request.POST['name']
+    email = request.POST['email']
+    uid=request.POST['uid']
+    place = request.POST['place']
+    phone = request.POST['phone']
+    post = request.POST['post']
+    pin = request.POST['pin']
+    lat = request.POST['lat']
+    long = request.POST['long']
+    obj = Users.objects.get(id=uid)
+    changed = (
+        obj.name != name
+        or obj.email != email
+        or obj.phone != phone
+        or obj.place != place
+        or obj.post != post
+        or obj.pin != pin
+        or obj.latitude != lat
+        or obj.longitude != long
+
+    )
+    if 'photo' in request.FILES:
+        photo = request.POST['photo']
+        fs = FileSystemStorage()
+        photo_path = fs.url(fs.save(photo.name, photo))
+        Users.objects.filter(id=request.session['mid']).update(photo=photo_path)
+        changed = True
+
+    if changed:
+        Users.objects.filter(id=uid).update(name=name, email=email, phone=phone, place=place,
+                                                                 post=post, pin=pin, latitude=lat, lomgitude=long)
+        return JsonResponse({"status":"ok",'message':'Profile updated successfully'})
+    return JsonResponse({"status":'ok','message':'No Updations have done'})
+
+
 
 

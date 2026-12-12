@@ -79,8 +79,9 @@ path('add_suggestion_post',views.add_suggestion_post),
 path('add_suggestion/<id>',views.add_suggestion),
 
 path('view_suggestions',views.view_suggestions),
+path('view_mentors_admin',views.view_mentors_admin),
 
-
+path('user_edit_profile_post',views.user_edit_profile_post),
 ]
 
 urlpatterns+=static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

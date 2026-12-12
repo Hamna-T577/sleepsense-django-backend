@@ -4,7 +4,7 @@ from datetime import date, datetime, time, timedelta
 from myapp.models import Users, Sleep_record, Activity_record
 
 # Test user
-USER_ID = 3
+USER_ID = 1
 
 user = Users.objects.get(id=USER_ID)
 
